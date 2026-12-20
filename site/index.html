@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's EmbodiedAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Physical experience" data-zh="物理经验">Physical experience</h3>
           <p data-en="RGB-D, proprioception, trajectories and simulation logs." data-zh="RGB-D、本体感知、轨迹与仿真日志。">RGB-D, proprioception, trajectories and simulation logs.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="World &amp; action" data-zh="世界与动作">World &amp; action</h3>
           <p data-en="VLA model, world model and spatial policy." data-zh="视觉语言动作模型、世界模型与空间策略。">VLA model, world model and spatial policy.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Learn to act" data-zh="学习行动">Learn to act</h3>
           <p data-en="Imitation learning, simulation RL and Sim2Real adaptation." data-zh="模仿学习、仿真 RL 与 Sim2Real 适配。">Imitation learning, simulation RL and Sim2Real adaptation.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Real-time control" data-zh="实时控制">Real-time control</h3>
           <p data-en="Low-latency perception, planning and action chunks." data-zh="低延迟感知、规划与动作块生成。">Low-latency perception, planning and action chunks.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Physical safety" data-zh="物理安全">Physical safety</h3>
           <p data-en="Robot SDK, simulator, safety governor and fleet control." data-zh="机器人 SDK、仿真器、安全治理器与集群控制。">Robot SDK, simulator, safety governor and fleet control.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Real-world reliability" data-zh="真实世界可靠性">Real-world reliability</h3>
           <p data-en="Task success, safety, robustness and sim-to-real gap." data-zh="任务成功率、安全、鲁棒性与虚实迁移差距。">Task success, safety, robustness and sim-to-real gap.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Physical-envelope and spoofing drills" data-zh="物理包络与欺骗演练">Physical-envelope and spoofing drills</h3>
+          <p data-en="Red teams propose unsafe action sequences and spoof sensors; blue teams verify constraint envelopes, e-stop and fallback controllers pre-release." data-zh="红队提出不安全动作序列并欺骗传感器；蓝队在发布前校验约束包络、急停与回退控制器。">Red teams propose unsafe action sequences and spoof sensors; blue teams verify constraint envelopes, e-stop and fallback controllers pre-release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Fleet telemetry and intervention SLOs" data-zh="集群遥测与干预 SLO">Fleet telemetry and intervention SLOs</h3>
+          <p data-en="Fleet telemetry, intervention-rate SLOs and policy canaries fall back to safe controllers on breach." data-zh="集群遥测、干预率 SLO，策略金丝雀越界时回退到安全控制器。">Fleet telemetry, intervention-rate SLOs and policy canaries fall back to safe controllers on breach.</p>
         </article></div>
     </section>
   </main>
